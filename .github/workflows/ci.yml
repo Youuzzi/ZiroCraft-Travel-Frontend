@@ -28,10 +28,7 @@ jobs:
         run: npm run format:check
       - name: Typecheck
         run: npm run typecheck
-      - name: Audit dependency tree
-        run: |
-          npm audit --json > npm-audit.json || true
-          npm ls postcss --all
-          node -e "const a = require('./npm-audit.json'); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity: v.severity, isDirect: v.isDirect, range: v.range, fixAvailable: v.fixAvailable, via: v.via.map((x) => typeof x === 'string' ? x : {title: x.title, url: x.url, range: x.range})}));"
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
       - name: Build
         run: npm run build
