@@ -4,14 +4,17 @@ import globals from 'globals';
 
 export default tseslint.config(
   { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts'] },
-  eslint.configs.recommended,
+  {
+    ...eslint.configs.recommended,
+    languageOptions: { globals: { ...globals.node } },
+  },
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/consistent-type-imports': 'error'
-    }
-  }
+      '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
 );
