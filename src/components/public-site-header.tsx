@@ -16,9 +16,7 @@ export function PublicSiteHeader() {
             Z
           </span>
           <span>
-            <span className="block text-sm font-bold tracking-tight text-slate-950">
-              ZiroCraft
-            </span>
+            <span className="block text-sm font-bold tracking-tight text-slate-950">ZiroCraft</span>
             <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
               Travel
             </span>

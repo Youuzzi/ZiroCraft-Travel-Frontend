@@ -11,8 +11,8 @@ export default function PackagesPage() {
         Pilih pengalaman yang sesuai dengan rencanamu.
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-slate-500">
-        Detail paket, jadwal keberangkatan, harga, dan ketersediaan akan ditampilkan di katalog
-        ini setelah data operasional dikonfigurasi.
+        Detail paket, jadwal keberangkatan, harga, dan ketersediaan akan ditampilkan di katalog ini
+        setelah data operasional dikonfigurasi.
       </p>
       <div className="mt-12 rounded-3xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
         <span className="mx-auto inline-flex rounded-2xl bg-white p-4 text-brand-700 shadow-sm">

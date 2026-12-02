@@ -1,12 +1,5 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  CalendarCheck,
-  Compass,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight, CalendarCheck, Compass, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 
 const highlights = [
   {
@@ -142,9 +135,7 @@ export default function HomePage() {
                 <div className="mt-5 grid grid-cols-3 gap-3">
                   {['Temukan', 'Rencanakan', 'Berangkat'].map((step, index) => (
                     <div key={step} className="rounded-xl bg-slate-50 p-3">
-                      <span className="text-[10px] font-semibold text-brand-700">
-                        0{index + 1}
-                      </span>
+                      <span className="text-[10px] font-semibold text-brand-700">0{index + 1}</span>
                       <p className="mt-2 text-xs font-semibold text-slate-700">{step}</p>
                     </div>
                   ))}
@@ -167,8 +158,8 @@ export default function HomePage() {
             Semua yang kamu perlukan untuk mulai merencanakan.
           </h2>
           <p className="mt-4 text-sm leading-7 text-slate-500">
-            Pengalaman perjalanan yang baik dimulai dari informasi yang mudah ditemukan dan
-            langkah pemesanan yang jelas.
+            Pengalaman perjalanan yang baik dimulai dari informasi yang mudah ditemukan dan langkah
+            pemesanan yang jelas.
           </p>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
