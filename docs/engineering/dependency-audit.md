@@ -1,3 +1,3 @@
 # Dependency Audit
 
-CI currently emits a structured npm audit summary as a non-blocking diagnostic while the initial dependency baseline is being reviewed. Direct and transitive findings must be triaged before production release. Do not use `npm audit fix --force` without reviewing breaking changes and the dependency path.
+CI records the resolved PostCSS dependency tree and npm audit findings. The frontend pins a patched PostCSS-compatible range and applies an npm override so nested dependency resolution cannot retain the vulnerable release. All remaining findings must be reviewed before production use. Avoid `npm audit fix --force` without reviewing major-version changes.
