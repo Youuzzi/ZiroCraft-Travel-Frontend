@@ -62,9 +62,7 @@ export default async function DashboardSectionPage({
       </p>
       <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">{content.title}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{content.description}</p>
-      <div
-        className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center"
-      >
+      <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
         <p className="text-sm font-semibold text-slate-700">Module foundation</p>
         <p className="mt-1 text-xs text-slate-500">
           This area is reserved for its feature workflow and will be connected to the backend API

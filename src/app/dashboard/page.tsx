@@ -87,10 +87,7 @@ export default function DashboardPage() {
         </Link>
       </section>
 
-      <section
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-        aria-label="Business metrics"
-      >
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Business metrics">
         {metrics.map(({ label, detail, icon: Icon }) => (
           <article
             key={label}
@@ -146,12 +143,8 @@ export default function DashboardPage() {
                 className="group flex items-center justify-between rounded-xl border p-4 hover:bg-blue-50/50"
               >
                 <span>
-                  <span className="block text-sm font-semibold text-slate-800">
-                    {item.label}
-                  </span>
-                  <span className="mt-1 block text-xs text-slate-500">
-                    {item.description}
-                  </span>
+                  <span className="block text-sm font-semibold text-slate-800">{item.label}</span>
+                  <span className="mt-1 block text-xs text-slate-500">{item.description}</span>
                 </span>
                 <span
                   aria-hidden="true"
@@ -171,9 +164,7 @@ export default function DashboardPage() {
             <CheckCircle2 size={19} />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
-              Dashboard foundation is ready
-            </h2>
+            <h2 className="text-sm font-semibold text-slate-900">Dashboard foundation is ready</h2>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-600">
               This screen intentionally uses placeholders, not fabricated business figures. Booking,
               payment, trip, and finance summaries will connect to authenticated API endpoints as
