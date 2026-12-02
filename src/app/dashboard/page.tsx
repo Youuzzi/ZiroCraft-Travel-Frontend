@@ -39,11 +39,11 @@ const activity = [
   },
   {
     title: 'Payment verification queue',
-    detail: 'Finance review items will appear after payment workflows are implemented.',
+    detail: 'Finance review items appear after payment workflows are implemented.',
   },
   {
     title: 'Upcoming trip operations',
-    detail: 'Departure readiness and participant summaries will appear here.',
+    detail: 'Departure readiness and participant summaries appear here.',
   },
 ];
 
@@ -80,18 +80,21 @@ export default function DashboardPage() {
         </div>
         <Link
           href="/dashboard/packages"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900"
+          className="flex items-center gap-2 rounded-xl bg-brand-700 px-4 py-3 font-semibold text-white"
         >
           <Plus size={17} />
           Create package
         </Link>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Business metrics">
+      <section
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Business metrics"
+      >
         {metrics.map(({ label, detail, icon: Icon }) => (
           <article
             key={label}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100/70"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
           >
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">{label}</p>
@@ -106,19 +109,19 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
-        <article className="rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-100/70">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
+        <article className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <div>
               <h2 className="font-semibold text-slate-900">Recent activity</h2>
               <p className="mt-1 text-xs text-slate-500">Booking and operations updates</p>
             </div>
-            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
+            <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
               Setup phase
             </span>
           </div>
           <div className="divide-y divide-slate-100">
             {activity.map((item) => (
-              <div key={item.title} className="flex gap-4 px-5 py-5 sm:px-6">
+              <div key={item.title} className="flex gap-4 px-5 py-5">
                 <span className="mt-0.5 rounded-xl bg-slate-100 p-2 text-slate-500">
                   <Clock3 size={17} />
                 </span>
@@ -126,13 +129,13 @@ export default function DashboardPage() {
                   <p className="text-sm font-medium text-slate-800">{item.title}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">{item.detail}</p>
                 </div>
-                <span className="shrink-0 self-start text-[11px] text-slate-400">Not connected</span>
+                <span className="shrink-0 self-start text-xs text-slate-400">Not connected</span>
               </div>
             ))}
           </div>
         </article>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100/70 sm:p-6">
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="font-semibold text-slate-900">Quick actions</h2>
           <p className="mt-1 text-xs text-slate-500">Jump into the areas you use most</p>
           <div className="mt-5 space-y-3">
@@ -140,11 +143,15 @@ export default function DashboardPage() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="group flex items-center justify-between rounded-xl border border-slate-200 p-4 transition hover:border-blue-200 hover:bg-blue-50/50"
+                className="group flex items-center justify-between rounded-xl border p-4 hover:bg-blue-50/50"
               >
                 <span>
-                  <span className="block text-sm font-semibold text-slate-800">{item.label}</span>
-                  <span className="mt-1 block text-xs text-slate-500">{item.description}</span>
+                  <span className="block text-sm font-semibold text-slate-800">
+                    {item.label}
+                  </span>
+                  <span className="mt-1 block text-xs text-slate-500">
+                    {item.description}
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"
@@ -158,13 +165,15 @@ export default function DashboardPage() {
         </article>
       </section>
 
-      <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5 sm:p-6">
+      <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
         <div className="flex items-start gap-3">
           <span className="rounded-xl bg-white p-2 text-brand-700 shadow-sm">
             <CheckCircle2 size={19} />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Dashboard foundation is ready</h2>
+            <h2 className="text-sm font-semibold text-slate-900">
+              Dashboard foundation is ready
+            </h2>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-600">
               This screen intentionally uses placeholders, not fabricated business figures. Booking,
               payment, trip, and finance summaries will connect to authenticated API endpoints as
