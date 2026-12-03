@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Menu } from 'lucide-react';
+import clientLogo from '../../LogoNun.jpeg';
 
 const links = [
   { label: 'Destinasi', href: '/destinations' },
@@ -14,10 +15,8 @@ export function PublicSiteHeader() {
       <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Kembali ke beranda">
           <Image
-            src="/LogoNun.jpeg"
+            src={clientLogo}
             alt="Logo brand travel"
-            width={52}
-            height={52}
             priority
             className="h-11 w-11 rounded-xl object-contain"
           />
@@ -25,24 +24,15 @@ export function PublicSiteHeader() {
             Travel<br />experiences
           </span>
         </Link>
-
         <nav className="hidden items-center gap-9 md:flex" aria-label="Navigasi utama">
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[13px] font-medium text-[#59645d] transition-colors duration-300 hover:text-[#29483d]"
-            >
+            <Link key={link.href} href={link.href} className="text-[13px] font-medium text-[#59645d] transition-colors duration-300 hover:text-[#29483d]">
               {link.label}
             </Link>
           ))}
         </nav>
-
         <div className="flex items-center gap-3">
-          <Link
-            href="/packages"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#1c332c] px-5 py-3 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(28,51,44,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#29483d] hover:shadow-[0_12px_28px_rgba(28,51,44,0.18)] sm:px-6"
-          >
+          <Link href="/packages" className="group inline-flex items-center gap-2 rounded-full bg-[#1c332c] px-5 py-3 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(28,51,44,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#29483d] hover:shadow-[0_12px_28px_rgba(28,51,44,0.18)] sm:px-6">
             Mulai menjelajah
             <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
@@ -53,11 +43,7 @@ export function PublicSiteHeader() {
             </summary>
             <nav className="absolute right-0 top-14 flex w-56 flex-col gap-1 rounded-2xl border border-[#e8e7df] bg-white p-2 shadow-xl" aria-label="Navigasi mobile">
               {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#59645d] transition hover:bg-[#f1f3ed] hover:text-[#1c332c]"
-                >
+                <Link key={link.href} href={link.href} className="rounded-xl px-4 py-3 text-sm font-medium text-[#59645d] transition hover:bg-[#f1f3ed] hover:text-[#1c332c]">
                   {link.label}
                 </Link>
               ))}
