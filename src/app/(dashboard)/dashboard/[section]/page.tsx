@@ -27,7 +27,8 @@ const sections: Record<string, { title: string; description: string }> = {
   },
   finance: {
     title: 'Finance',
-    description: 'Review verified customer payments, trip expenses, receivables, and operational profit.',
+    description:
+      'Review verified customer payments, trip expenses, receivables, and operational profit.',
   },
   content: {
     title: 'Website content',
