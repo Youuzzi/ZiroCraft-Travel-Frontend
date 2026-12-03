@@ -77,7 +77,9 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-8">
           <div>
             <p className="text-sm font-semibold">Travel workspace</p>
-            <p className="hidden text-xs text-slate-500 sm:block">Manage your travel business</p>
+            <p className="hidden text-xs text-slate-500 sm:block">
+              Manage your travel business
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <button
@@ -100,7 +102,10 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
           </div>
         </header>
 
-        <nav className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 lg:hidden" aria-label="Mobile navigation">
+        <nav
+          className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 lg:hidden"
+          aria-label="Mobile navigation"
+        >
           {navigation.map(({ label, href, icon: Icon }) => (
             <Link
               key={href}
