@@ -10,22 +10,66 @@ import {
 } from 'lucide-react';
 
 const metrics = [
-  { label: 'Bookings this month', value: '—', detail: 'Waiting for live booking data', icon: CalendarDays },
-  { label: 'Travelers confirmed', value: '—', detail: 'Confirmed participants', icon: Users },
-  { label: 'Payments to review', value: '—', detail: 'Pending finance verification', icon: CircleDollarSign },
-  { label: 'Upcoming departures', value: '—', detail: 'Scheduled trips', icon: CalendarClock },
+  {
+    label: 'Bookings this month',
+    value: '—',
+    detail: 'Waiting for live booking data',
+    icon: CalendarDays,
+  },
+  {
+    label: 'Travelers confirmed',
+    value: '—',
+    detail: 'Confirmed participants',
+    icon: Users,
+  },
+  {
+    label: 'Payments to review',
+    value: '—',
+    detail: 'Pending finance verification',
+    icon: CircleDollarSign,
+  },
+  {
+    label: 'Upcoming departures',
+    value: '—',
+    detail: 'Scheduled trips',
+    icon: CalendarClock,
+  },
 ];
 
 const activity = [
-  { title: 'Booking activity will appear here', detail: 'Connect the booking API to show the latest updates.', status: 'Not connected' },
-  { title: 'Payment verification queue', detail: 'Finance review items will appear after payment workflows are implemented.', status: 'Not connected' },
-  { title: 'Upcoming trip operations', detail: 'Departure readiness and participant summaries will appear here.', status: 'Not connected' },
+  {
+    title: 'Booking activity will appear here',
+    detail: 'Connect the booking API to show the latest updates.',
+    status: 'Not connected',
+  },
+  {
+    title: 'Payment verification queue',
+    detail: 'Finance review items will appear after payment workflows are implemented.',
+    status: 'Not connected',
+  },
+  {
+    title: 'Upcoming trip operations',
+    detail: 'Departure readiness and participant summaries will appear here.',
+    status: 'Not connected',
+  },
 ];
 
 const shortcuts = [
-  { label: 'Create package', href: '/dashboard/packages', description: 'Prepare a new travel offer' },
-  { label: 'Review bookings', href: '/dashboard/bookings', description: 'Manage customer reservations' },
-  { label: 'Open finance', href: '/dashboard/finance', description: 'Review income and expenses' },
+  {
+    label: 'Create package',
+    href: '/dashboard/packages',
+    description: 'Prepare a new travel offer',
+  },
+  {
+    label: 'Review bookings',
+    href: '/dashboard/bookings',
+    description: 'Manage customer reservations',
+  },
+  {
+    label: 'Open finance',
+    href: '/dashboard/finance',
+    description: 'Review income and expenses',
+  },
 ];
 
 export default function DashboardPage() {
@@ -51,7 +95,10 @@ export default function DashboardPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Business metrics">
         {metrics.map(({ label, value, detail, icon: Icon }) => (
-          <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100/70">
+          <article
+            key={label}
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100/70"
+          >
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">{label}</p>
               <span className="rounded-xl bg-slate-100 p-2 text-slate-600">
@@ -69,9 +116,13 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
             <div>
               <h2 className="font-semibold text-slate-900">Recent activity</h2>
-              <p className="mt-1 text-xs text-slate-500">A single view of booking and operations updates</p>
+              <p className="mt-1 text-xs text-slate-500">
+                A single view of booking and operations updates
+              </p>
             </div>
-            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">Setup phase</span>
+            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
+              Setup phase
+            </span>
           </div>
           <div className="divide-y divide-slate-100">
             {activity.map((item) => (
@@ -83,7 +134,9 @@ export default function DashboardPage() {
                   <p className="text-sm font-medium text-slate-800">{item.title}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">{item.detail}</p>
                 </div>
-                <span className="shrink-0 self-start text-[11px] text-slate-400">{item.status}</span>
+                <span className="shrink-0 self-start text-[11px] text-slate-400">
+                  {item.status}
+                </span>
               </div>
             ))}
           </div>
@@ -103,7 +156,12 @@ export default function DashboardPage() {
                   <span className="block text-sm font-semibold text-slate-800">{item.label}</span>
                   <span className="mt-1 block text-xs text-slate-500">{item.description}</span>
                 </span>
-                <span aria-hidden="true" className="text-lg text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-700">↗</span>
+                <span
+                  aria-hidden="true"
+                  className="text-lg text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-700"
+                >
+                  ↗
+                </span>
               </Link>
             ))}
           </div>
@@ -118,7 +176,9 @@ export default function DashboardPage() {
           <div>
             <h2 className="text-sm font-semibold text-slate-900">Dashboard foundation is ready</h2>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-600">
-              This screen intentionally uses placeholders, not fabricated business figures. Booking, payment, trip, and finance summaries will be connected to authenticated API endpoints as those modules are delivered.
+              This screen intentionally uses placeholders, not fabricated business figures. Booking,
+              payment, trip, and finance summaries will be connected to authenticated API endpoints
+              as those modules are delivered.
             </p>
           </div>
         </div>
