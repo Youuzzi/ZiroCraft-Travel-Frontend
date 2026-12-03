@@ -8,8 +8,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import clientLogo from '../../../LogoNun.jpeg';
 
-const apiBaseUrl =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -44,9 +43,7 @@ export default function LoginPage() {
       router.replace('/dashboard');
       router.refresh();
     } catch {
-      setErrorMessage(
-        'Layanan sedang tidak dapat dijangkau. Periksa koneksi dan coba kembali.',
-      );
+      setErrorMessage('Layanan sedang tidak dapat dijangkau. Periksa koneksi dan coba kembali.');
     } finally {
       setIsSubmitting(false);
     }
@@ -92,14 +89,12 @@ export default function LoginPage() {
               Kelola setiap perjalanan dengan tenang.
             </h1>
             <p className="mt-6 text-sm leading-7 text-[#c2cec5]">
-              Satu ruang untuk membantu tim mengelola pemesanan, perjalanan,
-              konten, dan keuangan.
+              Satu ruang untuk membantu tim mengelola pemesanan, perjalanan, konten, dan keuangan.
             </p>
           </div>
 
           <p className="relative text-[11px] text-[#9eafa4]">
-            Crafted with care by{' '}
-            <span className="font-semibold text-white">ZiroCraft</span>
+            Crafted with care by <span className="font-semibold text-white">ZiroCraft</span>
           </p>
         </section>
 
@@ -120,17 +115,13 @@ export default function LoginPage() {
               Selamat datang kembali.
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#788178]">
-              Masuk menggunakan akun operasional yang telah diberikan oleh
-              administrator.
+              Masuk menggunakan akun operasional yang telah diberikan oleh administrator.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-xs font-semibold text-[#435449]"
-              >
+              <label htmlFor="email" className="mb-2 block text-xs font-semibold text-[#435449]">
                 Email
               </label>
               <input
@@ -147,10 +138,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-xs font-semibold text-[#435449]"
-              >
+              <label htmlFor="password" className="mb-2 block text-xs font-semibold text-[#435449]">
                 Kata sandi
               </label>
               <div className="relative">
@@ -168,9 +156,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  aria-label={
-                    showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
-                  }
+                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                   className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#89948a] transition hover:text-[#29483d]"
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -194,10 +180,7 @@ export default function LoginPage() {
             >
               {isSubmitting ? 'Memeriksa akun...' : 'Masuk ke workspace'}
               {!isSubmitting ? (
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               ) : null}
             </button>
           </form>
