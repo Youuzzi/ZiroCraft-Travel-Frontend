@@ -1,184 +1,206 @@
 import Link from 'next/link';
 import {
+  ArrowUpRight,
   CalendarClock,
   CalendarDays,
-  CheckCircle2,
   CircleDollarSign,
   Clock3,
+  Compass,
   Plus,
   Users,
 } from 'lucide-react';
 
 const metrics = [
   {
-    label: 'Bookings this month',
+    label: 'Pemesanan bulan ini',
     value: '—',
-    detail: 'Waiting for live booking data',
+    detail: 'Menunggu integrasi data pemesanan',
     icon: CalendarDays,
   },
+  { label: 'Peserta terkonfirmasi', value: '—', detail: 'Data peserta perjalanan', icon: Users },
   {
-    label: 'Travelers confirmed',
+    label: 'Pembayaran ditinjau',
     value: '—',
-    detail: 'Confirmed participants',
-    icon: Users,
-  },
-  {
-    label: 'Payments to review',
-    value: '—',
-    detail: 'Pending finance verification',
+    detail: 'Antrean verifikasi finance',
     icon: CircleDollarSign,
   },
   {
-    label: 'Upcoming departures',
+    label: 'Keberangkatan mendatang',
     value: '—',
-    detail: 'Scheduled trips',
+    detail: 'Jadwal perjalanan aktif',
     icon: CalendarClock,
-  },
-];
-
-const activity = [
-  {
-    title: 'Booking activity will appear here',
-    detail: 'Connect the booking API to show the latest updates.',
-    status: 'Not connected',
-  },
-  {
-    title: 'Payment verification queue',
-    detail: 'Finance review items will appear after payment workflows are implemented.',
-    status: 'Not connected',
-  },
-  {
-    title: 'Upcoming trip operations',
-    detail: 'Departure readiness and participant summaries will appear here.',
-    status: 'Not connected',
   },
 ];
 
 const shortcuts = [
   {
-    label: 'Create package',
+    label: 'Siapkan paket perjalanan',
+    description: 'Atur informasi penawaran perjalanan',
     href: '/dashboard/packages',
-    description: 'Prepare a new travel offer',
+    icon: Compass,
   },
   {
-    label: 'Review bookings',
+    label: 'Kelola pemesanan',
+    description: 'Lihat dan tindak lanjuti reservasi',
     href: '/dashboard/bookings',
-    description: 'Manage customer reservations',
+    icon: CalendarDays,
   },
   {
-    label: 'Open finance',
+    label: 'Pantau keuangan',
+    description: 'Tinjau pembayaran dan pengeluaran',
     href: '/dashboard/finance',
-    description: 'Review income and expenses',
+    icon: CircleDollarSign,
   },
 ];
 
 export default function DashboardPage() {
   return (
     <div className="space-y-8">
-      <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-sm font-medium text-brand-700">Operations overview</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-            Welcome to your workspace <span aria-hidden="true">👋</span>
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-            Monitor bookings, upcoming trips, and finance activity from one place.
-          </p>
+      <section className="relative overflow-hidden rounded-[28px] bg-[#1c332c] px-6 py-8 text-white sm:px-9 sm:py-10">
+        <div
+          aria-hidden="true"
+          className="absolute -right-20 -top-36 h-80 w-80 rounded-full border border-white/10"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-4 -top-20 h-60 w-60 rounded-full border border-white/10"
+        />
+        <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#c9a486]">
+              Workspace overview
+            </p>
+            <h1 className="display-serif mt-4 text-4xl leading-[1.05] sm:text-5xl">
+              Selamat datang di
+              <br />
+              <span className="italic text-[#c6d5c8]">ruang operasional.</span>
+            </h1>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-[#c2cec5]">
+              Semua hal penting untuk mengelola perjalanan, pemesanan, dan keuangan akan terhubung
+              di sini.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/packages"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#f7f6f1] px-5 py-3.5 text-xs font-semibold text-[#1c332c] transition hover:-translate-y-0.5 hover:bg-white"
+          >
+            <Plus size={16} /> Buat paket perjalanan
+          </Link>
         </div>
-        <Link
-          href="/dashboard/packages"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900"
-        >
-          <Plus size={17} /> Create package
-        </Link>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Business metrics">
-        {metrics.map(({ label, value, detail, icon: Icon }) => (
+      <section
+        aria-label="Ringkasan operasional"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {metrics.map(({ label, value, detail, icon: Icon }, index) => (
           <article
             key={label}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100/70"
+            className="group rounded-2xl border border-[#e5e6de] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd8ca] hover:shadow-[0_16px_36px_rgba(35,55,43,0.06)]"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-slate-500">{label}</p>
-              <span className="rounded-xl bg-slate-100 p-2 text-slate-600">
-                <Icon size={18} />
+              <p className="text-xs font-medium text-[#68756b]">{label}</p>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf2eb] text-[#52705b] transition-transform duration-300 group-hover:rotate-6">
+                <Icon size={18} strokeWidth={1.7} />
               </span>
             </div>
-            <p className="mt-5 text-3xl font-semibold tracking-tight text-slate-900">{value}</p>
-            <p className="mt-1 text-xs text-slate-500">{detail}</p>
+            <p className="mt-6 text-3xl font-semibold tracking-tight text-[#24392e]">{value}</p>
+            <p className="mt-2 text-[11px] leading-5 text-[#8a938b]">{detail}</p>
+            <div
+              className={`mt-5 h-1 rounded-full bg-[#eff1eb] ${index === 0 ? 'w-2/5' : index === 1 ? 'w-1/3' : index === 2 ? 'w-1/2' : 'w-1/4'}`}
+            />
           </article>
         ))}
       </section>
 
-      <section className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
-        <article className="rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-100/70">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
+      <section className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr]">
+        <article className="overflow-hidden rounded-2xl border border-[#e5e6de] bg-white">
+          <div className="flex items-center justify-between border-b border-[#eef0e9] px-5 py-5 sm:px-6">
             <div>
-              <h2 className="font-semibold text-slate-900">Recent activity</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                A single view of booking and operations updates
+              <h2 className="text-sm font-semibold text-[#293d31]">Aktivitas terbaru</h2>
+              <p className="mt-1 text-xs text-[#899289]">
+                Pembaruan operasional akan muncul di sini
               </p>
             </div>
-            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
-              Setup phase
+            <span className="rounded-full bg-[#f3eee7] px-3 py-1.5 text-[10px] font-semibold text-[#9b775d]">
+              Tahap persiapan
             </span>
           </div>
-          <div className="divide-y divide-slate-100">
-            {activity.map((item) => (
+          <div className="divide-y divide-[#eef0e9]">
+            {[
+              {
+                title: 'Aktivitas pemesanan',
+                detail:
+                  'Data reservasi terbaru akan ditampilkan setelah integrasi booking tersedia.',
+              },
+              {
+                title: 'Verifikasi pembayaran',
+                detail: 'Pembayaran yang menunggu pemeriksaan akan masuk ke antrean finance.',
+              },
+              {
+                title: 'Kesiapan keberangkatan',
+                detail: 'Ringkasan peserta dan persiapan trip akan tersedia di area operasional.',
+              },
+            ].map((item) => (
               <div key={item.title} className="flex gap-4 px-5 py-5 sm:px-6">
-                <span className="mt-0.5 rounded-xl bg-slate-100 p-2 text-slate-500">
-                  <Clock3 size={17} />
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f1f3ed] text-[#718573]">
+                  <Clock3 size={16} />
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-800">{item.title}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">{item.detail}</p>
+                <div>
+                  <p className="text-xs font-semibold text-[#34483a]">{item.title}</p>
+                  <p className="mt-1.5 max-w-xl text-[11px] leading-5 text-[#899289]">
+                    {item.detail}
+                  </p>
                 </div>
-                <span className="shrink-0 self-start text-[11px] text-slate-400">
-                  {item.status}
-                </span>
               </div>
             ))}
           </div>
         </article>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100/70 sm:p-6">
-          <h2 className="font-semibold text-slate-900">Quick actions</h2>
-          <p className="mt-1 text-xs text-slate-500">Jump into the areas you use most</p>
-          <div className="mt-5 space-y-3">
-            {shortcuts.map((item) => (
+        <article className="rounded-2xl border border-[#e5e6de] bg-white p-5 sm:p-6">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#829083]">
+            Akses cepat
+          </p>
+          <h2 className="display-serif mt-3 text-3xl text-[#263b30]">Mulai dari sini.</h2>
+          <div className="mt-6 space-y-3">
+            {shortcuts.map(({ label, description, href, icon: Icon }) => (
               <Link
-                key={item.label}
-                href={item.href}
-                className="group flex items-center justify-between rounded-xl border border-slate-200 p-4 transition hover:border-blue-200 hover:bg-blue-50/50"
+                key={label}
+                href={href}
+                className="group flex items-center gap-3 rounded-xl border border-[#e9ebe4] p-4 transition-all duration-300 hover:border-[#c8d6c7] hover:bg-[#f8faf6]"
               >
-                <span>
-                  <span className="block text-sm font-semibold text-slate-800">{item.label}</span>
-                  <span className="mt-1 block text-xs text-slate-500">{item.description}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf2eb] text-[#52705b]">
+                  <Icon size={17} />
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="text-lg text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-700"
-                >
-                  ↗
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold text-[#34483a]">{label}</span>
+                  <span className="mt-1 block text-[10px] leading-4 text-[#899289]">
+                    {description}
+                  </span>
                 </span>
+                <ArrowUpRight
+                  size={15}
+                  className="shrink-0 text-[#9aa49a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#52705b]"
+                />
               </Link>
             ))}
           </div>
         </article>
       </section>
 
-      <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5 sm:p-6">
-        <div className="flex items-start gap-3">
-          <span className="rounded-xl bg-white p-2 text-brand-700 shadow-sm">
-            <CheckCircle2 size={19} />
+      <section className="rounded-2xl border border-[#e5e6de] bg-[#eeefe8] p-5 sm:p-6">
+        <div className="flex items-start gap-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#52705b]">
+            <CalendarClock size={18} />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Dashboard foundation is ready</h2>
-            <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-600">
-              This screen intentionally uses placeholders, not fabricated business figures. Booking,
-              payment, trip, and finance summaries will be connected to authenticated API endpoints
-              as those modules are delivered.
+            <h2 className="text-xs font-semibold text-[#34483a]">
+              Dashboard dalam tahap pengembangan
+            </h2>
+            <p className="mt-1.5 max-w-3xl text-[11px] leading-5 text-[#737f74]">
+              Angka dan aktivitas sengaja ditampilkan sebagai placeholder, bukan data bisnis rekaan.
+              Modul pemesanan, pembayaran, trip, dan keuangan akan dihubungkan ke API setelah alur
+              bisnis dikonfirmasi dan implementasi backend tersedia.
             </p>
           </div>
         </div>

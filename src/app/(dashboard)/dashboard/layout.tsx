@@ -1,12 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import {
-  Bell,
   CalendarDays,
-  ChevronDown,
   CircleHelp,
   Compass,
   FileText,
@@ -17,126 +16,123 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
+import clientLogo from '../../../../LogoNun.jpeg';
 
 const navigation = [
-  { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Bookings', href: '/dashboard/bookings', icon: CalendarDays },
-  { label: 'Packages', href: '/dashboard/packages', icon: Compass },
-  { label: 'Destinations', href: '/dashboard/destinations', icon: MapPinned },
-  { label: 'Customers', href: '/dashboard/customers', icon: Users },
-  { label: 'Trip schedules', href: '/dashboard/schedules', icon: CalendarDays },
-  { label: 'Trip operations', href: '/dashboard/trips', icon: Plane },
-  { label: 'Finance', href: '/dashboard/finance', icon: Wallet },
-  { label: 'Website content', href: '/dashboard/content', icon: FileText },
+  { label: 'Ringkasan', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Pemesanan', href: '/dashboard/bookings', icon: CalendarDays },
+  { label: 'Paket perjalanan', href: '/dashboard/packages', icon: Compass },
+  { label: 'Destinasi', href: '/dashboard/destinations', icon: MapPinned },
+  { label: 'Pelanggan', href: '/dashboard/customers', icon: Users },
+  { label: 'Jadwal perjalanan', href: '/dashboard/schedules', icon: CalendarDays },
+  { label: 'Operasional trip', href: '/dashboard/trips', icon: Plane },
+  { label: 'Keuangan', href: '/dashboard/finance', icon: Wallet },
+  { label: 'Konten website', href: '/dashboard/content', icon: FileText },
 ];
 
 export default function DashboardLayout({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-        <div className="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-sm font-bold text-white">
-            Z
-          </div>
+    <div className="min-h-screen bg-[#f4f4ef] text-[#1d2925] lg:flex">
+      <aside className="hidden w-[268px] shrink-0 flex-col bg-[#172b24] text-white lg:flex">
+        <div className="flex h-[88px] items-center gap-3 border-b border-white/10 px-6">
+          <Image
+            src={clientLogo}
+            alt="Logo brand travel"
+            className="h-11 w-11 rounded-xl bg-white object-contain p-1"
+          />
           <div>
-            <p className="font-semibold tracking-tight">ZiroCraft</p>
-            <p className="text-xs text-slate-500">Travel operations</p>
+            <p className="text-sm font-semibold tracking-wide">Travel workspace</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#a9b9ad]">
+              Operations studio
+            </p>
           </div>
         </div>
-        <div className="px-4 py-6">
-          <p className="px-3 pb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <div className="px-4 py-7">
+          <p className="px-3 pb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#91a398]">
             Workspace
           </p>
-          <nav className="space-y-1" aria-label="Main navigation">
+          <nav className="space-y-1" aria-label="Navigasi workspace">
             {navigation.map(({ label, href, icon: Icon }) => {
-              const active = pathname === href;
-
+              const active =
+                pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
               return (
                 <Link
                   key={href}
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                  className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition-all duration-200 ${
                     active
-                      ? 'bg-blue-50 text-brand-700'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
+                      ? 'bg-[#dce7dc] text-[#1c332c] shadow-sm'
+                      : 'text-[#c2cec5] hover:bg-white/8 hover:text-white'
                   }`}
                 >
-                  <Icon size={18} strokeWidth={1.8} />
+                  <Icon
+                    size={17}
+                    strokeWidth={1.8}
+                    className={active ? 'text-[#42634f]' : 'text-[#9eafa4] group-hover:text-white'}
+                  />
                   {label}
                 </Link>
               );
             })}
           </nav>
         </div>
-        <div className="mt-auto border-t border-slate-100 p-4">
+        <div className="mt-auto border-t border-white/10 p-4">
           <Link
             href="/dashboard/settings"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] text-[#c2cec5] transition hover:bg-white/8 hover:text-white"
           >
-            <Settings2 size={18} />
-            Settings
+            <Settings2 size={17} /> Pengaturan
           </Link>
           <Link
             href="/dashboard/help"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] text-[#c2cec5] transition hover:bg-white/8 hover:text-white"
           >
-            <CircleHelp size={18} />
-            Help center
+            <CircleHelp size={17} /> Pusat bantuan
           </Link>
+          <p className="px-3 pt-5 text-[10px] text-[#81948a]">
+            Crafted by <span className="font-semibold text-[#dce7dc]">ZiroCraft</span>
+          </p>
         </div>
       </aside>
+
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-8">
+        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[#e4e5dc] bg-[#f8f8f4]/90 px-5 backdrop-blur-xl sm:px-8">
           <div>
-            <p className="text-sm font-semibold">Travel workspace</p>
-            <p className="hidden text-xs text-slate-500 sm:block">Manage your travel business</p>
+            <p className="text-sm font-semibold text-[#263b30]">Ruang operasional</p>
+            <p className="mt-1 hidden text-[11px] text-[#7c867d] sm:block">
+              Kelola perjalanan dari satu tempat
+            </p>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-slate-50"
-            >
-              <Bell size={18} />
-            </button>
-            <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-800">
-                AD
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-xs font-semibold">Travel Admin</p>
-                <p className="text-[11px] text-slate-500">Administrator</p>
-              </div>
-              <ChevronDown size={15} className="hidden text-slate-400 sm:block" />
-            </div>
-          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-[#dfe2d9] bg-white px-4 py-2.5 text-xs font-semibold text-[#486451] transition hover:border-[#b8c8b9] hover:bg-[#f4f7f1]"
+          >
+            Lihat website <span aria-hidden="true">↗</span>
+          </Link>
         </header>
         <nav
-          className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 lg:hidden"
-          aria-label="Mobile navigation"
+          className="flex gap-1 overflow-x-auto border-b border-[#e4e5dc] bg-white px-3 py-2 lg:hidden"
+          aria-label="Navigasi workspace mobile"
         >
           {navigation.map(({ label, href, icon: Icon }) => {
-            const active = pathname === href;
-
+            const active =
+              pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium ${
-                  active ? 'bg-blue-50 text-brand-700' : 'text-slate-600 hover:bg-slate-100'
-                }`}
+                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${active ? 'bg-[#e7eee8] text-[#29483d]' : 'text-[#66736a] hover:bg-[#f2f3ee]'}`}
               >
-                <Icon size={15} />
-                {label}
+                <Icon size={14} /> {label}
               </Link>
             );
           })}
         </nav>
-        <main className="mx-auto w-full max-w-[1440px] p-4 sm:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1500px] p-5 sm:p-8 lg:p-10">{children}</main>
       </div>
     </div>
   );
