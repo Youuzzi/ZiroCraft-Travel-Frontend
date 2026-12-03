@@ -22,7 +22,9 @@ const navigation = [
   { label: 'Finance', href: '/dashboard/finance', icon: Wallet },
 ];
 
-export default function DashboardLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function DashboardLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
       <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
