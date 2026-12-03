@@ -26,10 +26,6 @@ jobs:
         run: npm install
       - name: Lint
         run: npm run lint
-      - name: Diagnose formatting output
-        run: |
-          npx prettier --write 'src/**/*.{ts,tsx,css}'
-          git diff -- 'src/app/(dashboard)/dashboard/[section]/page.tsx' 'src/app/(dashboard)/dashboard/layout.tsx'
       - name: Check formatting
         run: npm run format:check
       - name: Typecheck
