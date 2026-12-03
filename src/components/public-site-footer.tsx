@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import clientLogo from '../../LogoNun.jpeg';
 
 export function PublicSiteFooter() {
   return (
@@ -8,18 +9,11 @@ export function PublicSiteFooter() {
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_0.7fr_0.9fr] lg:px-12 lg:py-20">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
-            <Image
-              src="/LogoNun.jpeg"
-              alt="Logo brand travel"
-              width={52}
-              height={52}
-              className="h-12 w-12 rounded-xl bg-white object-contain p-1"
-            />
+            <Image src={clientLogo} alt="Logo brand travel" className="h-12 w-12 rounded-xl bg-white object-contain p-1" />
             <span className="text-sm font-semibold tracking-wide text-white">Travel experiences</span>
           </Link>
           <p className="mt-6 max-w-sm text-sm leading-7 text-[#bdc9c0]">
-            Setiap perjalanan punya cerita. Temukan inspirasi dan rencanakan pengalaman berikutnya
-            bersama kami.
+            Setiap perjalanan punya cerita. Temukan inspirasi dan rencanakan pengalaman berikutnya bersama kami.
           </p>
         </div>
         <div>
@@ -31,9 +25,7 @@ export function PublicSiteFooter() {
         </div>
         <div>
           <h2 className="eyebrow !text-[#c9a486]">Temukan kami</h2>
-          <p className="mt-5 max-w-xs text-sm leading-7 text-[#bdc9c0]">
-            Punya rencana perjalanan atau ingin bertanya? Tim kami siap membantu.
-          </p>
+          <p className="mt-5 max-w-xs text-sm leading-7 text-[#bdc9c0]">Punya rencana perjalanan atau ingin bertanya? Tim kami siap membantu.</p>
           <Link href="/#contact" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-[#d9b99d]">
             Hubungi kami <ArrowUpRight size={15} />
           </Link>
