@@ -8,7 +8,8 @@ const sections: Record<string, { title: string; description: string }> = {
   },
   packages: {
     title: 'Travel packages',
-    description: 'Create and maintain the travel products shown on your public website.',
+    description:
+      'Create and maintain the travel products shown on your public website.',
   },
   destinations: {
     title: 'Destinations',
@@ -26,7 +27,8 @@ const sections: Record<string, { title: string; description: string }> = {
   },
   settings: {
     title: 'Settings',
-    description: 'Workspace preferences and administrative configuration will live here.',
+    description:
+      'Workspace preferences and administrative configuration will live here.',
   },
   help: {
     title: 'Help center',
