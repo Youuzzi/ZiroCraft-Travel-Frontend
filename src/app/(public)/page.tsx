@@ -155,7 +155,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {journeyTypes.map((item, index) => (
+            {journeyTypes.map((item) => (
               <Link
                 key={item.number}
                 href="/destinations"
