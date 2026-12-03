@@ -37,17 +37,26 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
     <div className="min-h-screen bg-[#f4f4ef] text-[#1d2925] lg:flex">
       <aside className="hidden w-[268px] shrink-0 flex-col bg-[#172b24] text-white lg:flex">
         <div className="flex h-[88px] items-center gap-3 border-b border-white/10 px-6">
-          <Image src={clientLogo} alt="Logo brand travel" className="h-11 w-11 rounded-xl bg-white object-contain p-1" />
+          <Image
+            src={clientLogo}
+            alt="Logo brand travel"
+            className="h-11 w-11 rounded-xl bg-white object-contain p-1"
+          />
           <div>
             <p className="text-sm font-semibold tracking-wide">Travel workspace</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#a9b9ad]">Operations studio</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#a9b9ad]">
+              Operations studio
+            </p>
           </div>
         </div>
         <div className="px-4 py-7">
-          <p className="px-3 pb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#91a398]">Workspace</p>
+          <p className="px-3 pb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#91a398]">
+            Workspace
+          </p>
           <nav className="space-y-1" aria-label="Navigasi workspace">
             {navigation.map(({ label, href, icon: Icon }) => {
-              const active = pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
+              const active =
+                pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
               return (
                 <Link
                   key={href}
@@ -59,7 +68,11 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
                       : 'text-[#c2cec5] hover:bg-white/8 hover:text-white'
                   }`}
                 >
-                  <Icon size={17} strokeWidth={1.8} className={active ? 'text-[#42634f]' : 'text-[#9eafa4] group-hover:text-white'} />
+                  <Icon
+                    size={17}
+                    strokeWidth={1.8}
+                    className={active ? 'text-[#42634f]' : 'text-[#9eafa4] group-hover:text-white'}
+                  />
                   {label}
                 </Link>
               );
@@ -67,13 +80,21 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
           </nav>
         </div>
         <div className="mt-auto border-t border-white/10 p-4">
-          <Link href="/dashboard/settings" className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] text-[#c2cec5] transition hover:bg-white/8 hover:text-white">
+          <Link
+            href="/dashboard/settings"
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] text-[#c2cec5] transition hover:bg-white/8 hover:text-white"
+          >
             <Settings2 size={17} /> Pengaturan
           </Link>
-          <Link href="/dashboard/help" className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] text-[#c2cec5] transition hover:bg-white/8 hover:text-white">
+          <Link
+            href="/dashboard/help"
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] text-[#c2cec5] transition hover:bg-white/8 hover:text-white"
+          >
             <CircleHelp size={17} /> Pusat bantuan
           </Link>
-          <p className="px-3 pt-5 text-[10px] text-[#81948a]">Crafted by <span className="font-semibold text-[#dce7dc]">ZiroCraft</span></p>
+          <p className="px-3 pt-5 text-[10px] text-[#81948a]">
+            Crafted by <span className="font-semibold text-[#dce7dc]">ZiroCraft</span>
+          </p>
         </div>
       </aside>
 
@@ -81,17 +102,31 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
         <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[#e4e5dc] bg-[#f8f8f4]/90 px-5 backdrop-blur-xl sm:px-8">
           <div>
             <p className="text-sm font-semibold text-[#263b30]">Ruang operasional</p>
-            <p className="mt-1 hidden text-[11px] text-[#7c867d] sm:block">Kelola perjalanan dari satu tempat</p>
+            <p className="mt-1 hidden text-[11px] text-[#7c867d] sm:block">
+              Kelola perjalanan dari satu tempat
+            </p>
           </div>
-          <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-[#dfe2d9] bg-white px-4 py-2.5 text-xs font-semibold text-[#486451] transition hover:border-[#b8c8b9] hover:bg-[#f4f7f1]">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-[#dfe2d9] bg-white px-4 py-2.5 text-xs font-semibold text-[#486451] transition hover:border-[#b8c8b9] hover:bg-[#f4f7f1]"
+          >
             Lihat website <span aria-hidden="true">↗</span>
           </Link>
         </header>
-        <nav className="flex gap-1 overflow-x-auto border-b border-[#e4e5dc] bg-white px-3 py-2 lg:hidden" aria-label="Navigasi workspace mobile">
+        <nav
+          className="flex gap-1 overflow-x-auto border-b border-[#e4e5dc] bg-white px-3 py-2 lg:hidden"
+          aria-label="Navigasi workspace mobile"
+        >
           {navigation.map(({ label, href, icon: Icon }) => {
-            const active = pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
+            const active =
+              pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
             return (
-              <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${active ? 'bg-[#e7eee8] text-[#29483d]' : 'text-[#66736a] hover:bg-[#f2f3ee]'}`}>
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${active ? 'bg-[#e7eee8] text-[#29483d]' : 'text-[#66736a] hover:bg-[#f2f3ee]'}`}
+              >
                 <Icon size={14} /> {label}
               </Link>
             );
