@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 const sections: Record<string, { title: string; description: string }> = {
   bookings: {
     title: 'Bookings',
-    description: 'Manage reservations, participant details, booking status, and payment progress.',
+    description:
+      'Manage reservations, participant details, booking status, and payment progress.',
   },
   packages: {
     title: 'Travel packages',
@@ -11,7 +12,8 @@ const sections: Record<string, { title: string; description: string }> = {
   },
   destinations: {
     title: 'Destinations',
-    description: 'Organize destination information and the content used by the public catalogue.',
+    description:
+      'Organize destination information and the content used by the public catalogue.',
   },
   customers: {
     title: 'Customers',
@@ -19,7 +21,8 @@ const sections: Record<string, { title: string; description: string }> = {
   },
   finance: {
     title: 'Finance',
-    description: 'Review verified customer payments, trip expenses, receivables, and operational profit.',
+    description:
+      'Review verified customer payments, trip expenses, receivables, and operational profit.',
   },
   settings: {
     title: 'Settings',
@@ -45,13 +48,20 @@ export default async function DashboardSectionPage({
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Workspace module</p>
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">{content.title}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{content.description}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">
+        Workspace module
+      </p>
+      <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">
+        {content.title}
+      </h1>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+        {content.description}
+      </p>
       <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
         <p className="text-sm font-semibold text-slate-700">Module foundation</p>
         <p className="mt-1 text-xs text-slate-500">
-          This area is reserved for the feature workflow and will be connected to the backend API incrementally.
+          This area is reserved for the feature workflow and will be connected to the backend API
+          incrementally.
         </p>
       </div>
     </section>
