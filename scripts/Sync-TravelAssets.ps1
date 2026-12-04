@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $false)]
-    [string]$SourceRepoPath = (Join-Path $PSScriptRoot "..\..\..\official"),
+    [string]$SourceRepoPath = (Join-Path $PSScriptRoot "..\..\official"),
 
     [Parameter(Mandatory = $false)]
     [string]$DestinationRepoPath = (Join-Path $PSScriptRoot "..")
