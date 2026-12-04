@@ -51,13 +51,3 @@ npm run build
 ```
 
 The public website, CMS, booking operations, and Finance Lite remain one Next.js application organized by route and feature boundaries.
-
-## Travel media and destination reference data
-
-The curated, reusable ZiroCraft travel asset library can be synchronized from the upstream `Youuzzi/official` checkout into this frontend repository:
-
-```powershell
-.\scripts\Sync-TravelAssets.ps1 -SourceRepoPath "C:\Users\HP\Documents\official"
-```
-
-The script copies licensed image candidates into `public/images/travel/`, mountain research JSON into `src/data/travel/mountains/`, and attribution/source records into `docs/travel-assets/`. See [Travel Asset Library](docs/travel-assets/README.md) for usage and licensing rules. The upstream repository remains the source of truth; tenant-specific trip inventory and commercial data do not belong in this shared media catalogue.
