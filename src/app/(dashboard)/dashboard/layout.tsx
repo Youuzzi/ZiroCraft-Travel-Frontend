@@ -57,7 +57,9 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
         setAuthStatus('error');
       });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [retryCount, router]);
 
   if (authStatus !== 'ready') {
@@ -69,8 +71,19 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
           ) : (
             <>
               <p className="text-sm font-semibold">Workspace belum dapat diakses.</p>
-              <p className="mt-2 text-xs leading-6 text-[#737f74]">Layanan autentikasi belum dapat dijangkau. Coba periksa koneksi, lalu ulangi.</p>
-              <button type="button" onClick={() => { setAuthStatus('checking'); setRetryCount((count) => count + 1); }} className="mt-5 rounded-full bg-[#1c332c] px-5 py-2.5 text-xs font-semibold text-white">Coba lagi</button>
+              <p className="mt-2 text-xs leading-6 text-[#737f74]">
+                Layanan autentikasi belum dapat dijangkau. Coba periksa koneksi, lalu ulangi.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthStatus('checking');
+                  setRetryCount((count) => count + 1);
+                }}
+                className="mt-5 rounded-full bg-[#1c332c] px-5 py-2.5 text-xs font-semibold text-white"
+              >
+                Coba lagi
+              </button>
             </>
           )}
         </div>
