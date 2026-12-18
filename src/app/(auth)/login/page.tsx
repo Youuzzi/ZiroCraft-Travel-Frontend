@@ -160,7 +160,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={mfaRequired ? handleMfaSubmit : handleSubmit} className="space-y-5">
             {!mfaRequired ? (
               <>
             <div>
