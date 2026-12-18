@@ -160,57 +160,65 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={mfaRequired ? handleMfaSubmit : handleSubmit} className="space-y-5">
+          <form
+            onSubmit={mfaRequired ? handleMfaSubmit : handleSubmit}
+            className="space-y-5"
+          >
             {!mfaRequired ? (
               <>
-            <div>
-              <label htmlFor="email" className="mb-2 block text-xs font-semibold text-[#435449]">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="username"
-                required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="nama@perusahaan.com"
-                className="h-12 w-full rounded-xl border border-[#e1e5dc] bg-[#fbfcf9] px-4 text-sm text-[#263b30] outline-none transition placeholder:text-[#a4aca4] focus:border-[#8ca58f] focus:ring-4 focus:ring-[#e7eee8]"
-              />
-            </div>
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-xs font-semibold text-[#435449]">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="username"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="nama@perusahaan.com"
+                    className="h-12 w-full rounded-xl border border-[#e1e5dc] bg-[#fbfcf9] px-4 text-sm text-[#263b30] outline-none transition placeholder:text-[#a4aca4] focus:border-[#8ca58f] focus:ring-4 focus:ring-[#e7eee8]"
+                  />
+                </div>
 
-            <div>
-              <label htmlFor="password" className="mb-2 block text-xs font-semibold text-[#435449]">
-                Kata sandi
-              </label>
-              <div className="relative">
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Masukkan kata sandi"
-                  className="h-12 w-full rounded-xl border border-[#e1e5dc] bg-[#fbfcf9] px-4 pr-12 text-sm text-[#263b30] outline-none transition placeholder:text-[#a4aca4] focus:border-[#8ca58f] focus:ring-4 focus:ring-[#e7eee8]"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((visible) => !visible)}
-                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#89948a] transition hover:text-[#29483d]"
-                >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-                </button>
-              </div>
-            </div>
-
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="mb-2 block text-xs font-semibold text-[#435449]"
+                  >
+                    Kata sandi
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="password"
+                      name="password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      required
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      placeholder="Masukkan kata sandi"
+                      className="h-12 w-full rounded-xl border border-[#e1e5dc] bg-[#fbfcf9] px-4 pr-12 text-sm text-[#263b30] outline-none transition placeholder:text-[#a4aca4] focus:border-[#8ca58f] focus:ring-4 focus:ring-[#e7eee8]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((visible) => !visible)}
+                      aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                      className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#89948a] transition hover:text-[#29483d]"
+                    >
+                      {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </div>
+                </div>
               </>
             ) : (
               <div>
-                <label htmlFor="mfa-code" className="mb-2 block text-xs font-semibold text-[#435449]">
+                <label
+                  htmlFor="mfa-code"
+                  className="mb-2 block text-xs font-semibold text-[#435449]"
+                >
                   {useRecoveryCode ? 'Kode pemulihan' : 'Kode autentikator'}
                 </label>
                 <input
@@ -228,7 +236,10 @@ export default function LoginPage() {
                 />
                 <button
                   type="button"
-                  onClick={() => { setUseRecoveryCode((current) => !current); setMfaCode(''); }}
+                  onClick={() => {
+                    setUseRecoveryCode((current) => !current);
+                    setMfaCode('');
+                  }}
                   className="mt-3 text-xs font-semibold text-[#52705b] underline underline-offset-4"
                 >
                   {useRecoveryCode ? 'Gunakan kode autentikator' : 'Gunakan kode pemulihan'}
@@ -249,7 +260,11 @@ export default function LoginPage() {
               disabled={isSubmitting || (mfaRequired && !mfaCode.trim())}
               className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1c332c] px-6 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(28,51,44,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#29483d] hover:shadow-[0_14px_30px_rgba(28,51,44,0.2)] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? 'Memverifikasi...' : mfaRequired ? 'Verifikasi dan lanjutkan' : 'Masuk ke workspace'}
+              {isSubmitting
+                ? 'Memverifikasi...'
+                : mfaRequired
+                  ? 'Verifikasi dan lanjutkan'
+                  : 'Masuk ke workspace'}
               {!isSubmitting ? (
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               ) : null}
@@ -259,7 +274,9 @@ export default function LoginPage() {
           <p className="mt-8 text-center text-[11px] leading-5 text-[#9aa39a]">
             Akses hanya tersedia untuk akun tim yang telah diaktifkan.
             <br />
-            {mfaRequired ? "Masukkan kode autentikator untuk menyelesaikan proses masuk." : "Belum memiliki akun? Hubungi administrator."}
+            {mfaRequired
+              ? 'Masukkan kode autentikator untuk menyelesaikan proses masuk.'
+              : 'Belum memiliki akun? Hubungi administrator.'}
           </p>
         </section>
       </div>
