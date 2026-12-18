@@ -164,7 +164,10 @@ export default function LoginPage() {
             {!mfaRequired ? (
               <>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-xs font-semibold text-[#435449]">
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-xs font-semibold text-[#435449]"
+                  >
                     Email
                   </label>
                   <input
