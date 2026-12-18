@@ -6,9 +6,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
+import { ApiError, apiRequest, setCsrfToken } from '@/lib/api/client';
 import clientLogo from '../../../../LogoNun.jpeg';
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api/v1';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -17,6 +16,17 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [mfaRequired, setMfaRequired] = useState(false);
+  const [mfaCode, setMfaCode] = useState('');
+  const [useRecoveryCode, setUseRecoveryCode] = useState(false);
+
+  async function completeAuthentication(csrfToken: string) {
+    setCsrfToken(csrfToken);
+    const session = await apiRequest<{ csrfToken: string }>('/auth/me');
+    setCsrfToken(session.csrfToken);
+    router.replace('/dashboard');
+    router.refresh();
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,26 +34,57 @@ export default function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`${apiBaseUrl}/auth/login`, {
+      const result = await apiRequest<{
+        user: { id: string; email: string; displayName: string };
+        expiresAt: string;
+        mfaRequired: boolean;
+        csrfToken: string;
+      }>('/auth/login', {
         method: 'POST',
-        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password }),
       });
 
-      if (!response.ok) {
-        setErrorMessage(
-          response.status === 401
-            ? 'Email atau kata sandi tidak dapat diverifikasi.'
-            : 'Kami belum dapat memproses permintaan. Coba lagi sebentar.',
-        );
+      setCsrfToken(result.csrfToken);
+      if (result.mfaRequired) {
+        setMfaRequired(true);
+        setPassword('');
         return;
       }
 
-      router.replace('/dashboard');
-      router.refresh();
-    } catch {
-      setErrorMessage('Layanan sedang tidak dapat dijangkau. Periksa koneksi dan coba kembali.');
+      await completeAuthentication(result.csrfToken);
+    } catch (error) {
+      setErrorMessage(
+        error instanceof ApiError && error.status === 401
+          ? 'Email atau kata sandi tidak dapat diverifikasi.'
+          : 'Kami belum dapat memproses permintaan. Coba lagi sebentar.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function handleMfaSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErrorMessage('');
+    setIsSubmitting(true);
+
+    try {
+      const result = await apiRequest<{ status: 'ok'; csrfToken: string }>(
+        useRecoveryCode ? '/auth/mfa/recovery' : '/auth/mfa/verify',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: mfaCode.trim() }),
+        },
+      );
+      await completeAuthentication(result.csrfToken);
+    } catch (error) {
+      setErrorMessage(
+        error instanceof ApiError && error.status === 401
+          ? 'Kode verifikasi tidak valid atau tantangan telah kedaluwarsa.'
+          : 'Verifikasi belum dapat diproses. Coba kembali.',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -120,6 +161,8 @@ export default function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            {!mfaRequired ? (
+              <>
             <div>
               <label htmlFor="email" className="mb-2 block text-xs font-semibold text-[#435449]">
                 Email
@@ -164,6 +207,34 @@ export default function LoginPage() {
               </div>
             </div>
 
+              </>
+            ) : (
+              <div>
+                <label htmlFor="mfa-code" className="mb-2 block text-xs font-semibold text-[#435449]">
+                  {useRecoveryCode ? 'Kode pemulihan' : 'Kode autentikator'}
+                </label>
+                <input
+                  id="mfa-code"
+                  name="mfa-code"
+                  type="text"
+                  inputMode={useRecoveryCode ? 'text' : 'numeric'}
+                  autoComplete="one-time-code"
+                  required
+                  maxLength={useRecoveryCode ? 40 : 6}
+                  value={mfaCode}
+                  onChange={(event) => setMfaCode(event.target.value)}
+                  placeholder={useRecoveryCode ? 'Masukkan kode pemulihan' : '000000'}
+                  className="h-12 w-full rounded-xl border border-[#e1e5dc] bg-[#fbfcf9] px-4 text-sm tracking-[0.2em] text-[#263b30] outline-none transition placeholder:text-[#a4aca4] focus:border-[#8ca58f] focus:ring-4 focus:ring-[#e7eee8]"
+                />
+                <button
+                  type="button"
+                  onClick={() => { setUseRecoveryCode((current) => !current); setMfaCode(''); }}
+                  className="mt-3 text-xs font-semibold text-[#52705b] underline underline-offset-4"
+                >
+                  {useRecoveryCode ? 'Gunakan kode autentikator' : 'Gunakan kode pemulihan'}
+                </button>
+              </div>
+            )}
             {errorMessage ? (
               <p
                 role="alert"
@@ -175,10 +246,10 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || (mfaRequired && !mfaCode.trim())}
               className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1c332c] px-6 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(28,51,44,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#29483d] hover:shadow-[0_14px_30px_rgba(28,51,44,0.2)] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? 'Memeriksa akun...' : 'Masuk ke workspace'}
+              {isSubmitting ? 'Memverifikasi...' : mfaRequired ? 'Verifikasi dan lanjutkan' : 'Masuk ke workspace'}
               {!isSubmitting ? (
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               ) : null}
@@ -188,7 +259,7 @@ export default function LoginPage() {
           <p className="mt-8 text-center text-[11px] leading-5 text-[#9aa39a]">
             Akses hanya tersedia untuk akun tim yang telah diaktifkan.
             <br />
-            Belum memiliki akun? Hubungi administrator.
+            {mfaRequired ? "Masukkan kode autentikator untuk menyelesaikan proses masuk." : "Belum memiliki akun? Hubungi administrator."}
           </p>
         </section>
       </div>
