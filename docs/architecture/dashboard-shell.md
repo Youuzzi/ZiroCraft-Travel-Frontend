@@ -3,9 +3,9 @@
 ## Route and access
 
 - The operations workspace starts at `/dashboard` in the same Next.js application as the public travel website.
-- Public navigation does not advertise an admin login entry.
-- A dedicated authentication route will be added with the identity module; hiding a URL is not a security control.
-- Backend authorization is required for every protected resource and mutation. Frontend route guards are user-experience controls only.
+- Public navigation does not advertise an admin login entry. Staff sign in through `/login`.
+- The dashboard layout checks the backend session through `GET /auth/me` before rendering and redirects unauthenticated sessions to `/login`.
+- This frontend check is a user-experience control only. Backend authorization is required for every protected resource and mutation; hiding a URL or guarding a page is not a security boundary.
 
 ## Layout
 

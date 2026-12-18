@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { ApiError, apiRequest, clearCsrfToken, setCsrfToken } from '@/lib/api/client';
 import type { ReactNode } from 'react';
 import {
   CalendarDays,
@@ -32,6 +34,62 @@ const navigation = [
 
 export default function DashboardLayout({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [authStatus, setAuthStatus] = useState<'checking' | 'ready' | 'error'>('checking');
+  const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    apiRequest<{ csrfToken: string }>('/auth/me')
+      .then((session) => {
+        if (!active) return;
+        setCsrfToken(session.csrfToken);
+        setAuthStatus('ready');
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        if (error instanceof ApiError && error.status === 401) {
+          clearCsrfToken();
+          router.replace('/login');
+          return;
+        }
+        setAuthStatus('error');
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [retryCount, router]);
+
+  if (authStatus !== 'ready') {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#f4f4ef] px-6 text-center text-[#34483a]">
+        <div className="max-w-md">
+          {authStatus === 'checking' ? (
+            <p className="text-sm">Memeriksa sesi akses...</p>
+          ) : (
+            <>
+              <p className="text-sm font-semibold">Workspace belum dapat diakses.</p>
+              <p className="mt-2 text-xs leading-6 text-[#737f74]">
+                Layanan autentikasi belum dapat dijangkau. Coba periksa koneksi, lalu ulangi.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthStatus('checking');
+                  setRetryCount((count) => count + 1);
+                }}
+                className="mt-5 rounded-full bg-[#1c332c] px-5 py-2.5 text-xs font-semibold text-white"
+              >
+                Coba lagi
+              </button>
+            </>
+          )}
+        </div>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f4f4ef] text-[#1d2925] lg:flex">
