@@ -1,75 +1,86 @@
 import { notFound } from 'next/navigation';
+import { DashboardPreviewTable } from '@/features/dashboard/dashboard-preview-table';
+import { getDashboardPreviewRows } from '@/features/dashboard/dashboard-preview-data';
+import { HomepageContentEditor } from '@/features/website-content/homepage-content-editor';
+import { PackageManagementView } from '@/features/packages/package-management-view';
+import { DestinationManagementView } from '@/features/destinations/destination-management-view';
 
-const sections: Record<string, { title: string; description: string }> = {
+const sections = {
   bookings: {
-    title: 'Bookings',
-    description: 'Manage reservations, participant details, booking status, and payment progress.',
+    title: 'Booking demo',
+    description:
+      'Sample request rows linked to package fixtures. No actual reservations or customer data.',
+    emptyMessage: 'Belum ada booking demo.',
   },
   packages: {
-    title: 'Travel packages',
-    description: 'Create and maintain the travel products shown on your public website.',
+    title: 'Paket perjalanan',
+    description: 'Package fixtures shared with the public catalog. Every record is marked SAMPLE.',
+    emptyMessage: 'Belum ada package fixture.',
   },
   destinations: {
-    title: 'Destinations',
-    description: 'Organize destination information and the content used by the public catalogue.',
+    title: 'Destinasi',
+    description: 'Destination fixtures shared with public catalog and detail pages.',
+    emptyMessage: 'Belum ada destination fixture.',
   },
   customers: {
-    title: 'Customers',
-    description: 'View customer profiles and their booking history.',
+    title: 'Pelanggan demo',
+    description:
+      'Synthetic labels only. No names, contact details, or customer histories are stored.',
+    emptyMessage: 'Belum ada customer fixture.',
+  },
+  team: {
+    title: 'Tim dan crew demo',
+    description:
+      'Fictional profiles retain separate organizational, operational, and skill fields.',
+    emptyMessage: 'Belum ada profil demo.',
   },
   schedules: {
-    title: 'Trip schedules',
-    description: 'Plan departure dates, seat quotas, and booking windows.',
+    title: 'Jadwal keberangkatan',
+    description: 'Departure dates, capacity, and availability need verified operations data.',
+    emptyMessage: 'Belum ada jadwal demo yang dibuat.',
   },
   trips: {
-    title: 'Trip operations',
-    description: 'Coordinate confirmed travelers, trip readiness, and completion.',
+    title: 'Operasional perjalanan',
+    description: 'Crew assignments and trip readiness are not simulated as real operations.',
+    emptyMessage: 'Belum ada operasi perjalanan.',
   },
   finance: {
     title: 'Finance',
     description:
-      'Review verified customer payments, trip expenses, receivables, and operational profit.',
+      'No sample payment or finance totals are shown. Values must come from backend records.',
+    emptyMessage: 'Data finance belum terhubung.',
   },
   content: {
-    title: 'Website content',
-    description: 'Manage public website pages and editorial content.',
+    title: 'Konten website',
+    description: 'Pengelolaan teks hero beranda.',
+    emptyMessage: 'Belum ada konten homepage.',
   },
   settings: {
-    title: 'Settings',
-    description: 'Workspace preferences and administrative configuration will live here.',
+    title: 'Pengaturan',
+    description:
+      'Administrative configuration requires authenticated access and confirmed policies.',
+    emptyMessage: 'Pengaturan operasional belum tersedia.',
   },
   help: {
-    title: 'Help center',
-    description: 'Guides and operational help for your travel team.',
+    title: 'Pusat bantuan',
+    description: 'Workspace preview has no operational help content configured.',
+    emptyMessage: 'Konten bantuan belum disiapkan.',
   },
-};
+} as const;
 
 export default async function DashboardSectionPage({
   params,
 }: {
   params: Promise<{ section: string }>;
 }) {
-  const { section } = await params;
-  const content = sections[section];
+  const { section: sectionKey } = await params;
+  if (!(sectionKey in sections)) notFound();
+  if (sectionKey === 'content') return <HomepageContentEditor />;
+  if (sectionKey === 'packages') return <PackageManagementView />;
+  if (sectionKey === 'destinations') return <DestinationManagementView />;
 
-  if (!content) {
-    notFound();
-  }
+  const section = sections[sectionKey as keyof typeof sections];
+  const rows = await getDashboardPreviewRows(sectionKey);
 
-  return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">
-        Workspace module
-      </p>
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">{content.title}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{content.description}</p>
-      <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
-        <p className="text-sm font-semibold text-slate-700">Module foundation</p>
-        <p className="mt-1 text-xs text-slate-500">
-          This area is reserved for its feature workflow and will be connected to the backend API
-          incrementally.
-        </p>
-      </div>
-    </section>
-  );
+  return <DashboardPreviewTable section={section} rows={rows} />;
 }

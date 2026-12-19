@@ -1,143 +1,233 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import {
   Bell,
   CalendarDays,
-  ChevronDown,
   CircleHelp,
   Compass,
   FileText,
   LayoutDashboard,
+  LogOut,
   MapPinned,
+  Menu,
   Plane,
   Settings2,
   Users,
   Wallet,
+  X,
 } from 'lucide-react';
+import { Button, buttonStyles } from '@/components/ui/button';
+import { NunAdventureLogo } from '@/components/nun-adventure-logo';
+import { SkipLink } from '@/components/skip-link';
+import { MockAdminAccessGate } from '@/features/dashboard/mock-admin-access-gate';
+import { endMockAdminSession } from '@/features/dashboard/mock-admin-session';
 
 const navigation = [
-  { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Bookings', href: '/dashboard/bookings', icon: CalendarDays },
-  { label: 'Packages', href: '/dashboard/packages', icon: Compass },
-  { label: 'Destinations', href: '/dashboard/destinations', icon: MapPinned },
-  { label: 'Customers', href: '/dashboard/customers', icon: Users },
-  { label: 'Trip schedules', href: '/dashboard/schedules', icon: CalendarDays },
-  { label: 'Trip operations', href: '/dashboard/trips', icon: Plane },
-  { label: 'Finance', href: '/dashboard/finance', icon: Wallet },
-  { label: 'Website content', href: '/dashboard/content', icon: FileText },
+  { label: 'Ringkasan', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Booking demo', href: '/dashboard/bookings', icon: CalendarDays },
+  { label: 'Paket', href: '/dashboard/packages', icon: Compass },
+  { label: 'Destinasi', href: '/dashboard/destinations', icon: MapPinned },
+  { label: 'Pelanggan demo', href: '/dashboard/customers', icon: Users },
+  { label: 'Tim dan crew', href: '/dashboard/team', icon: Users },
+  { label: 'Jadwal', href: '/dashboard/schedules', icon: CalendarDays },
+  { label: 'Operasional trip', href: '/dashboard/trips', icon: Plane },
+  { label: 'Keuangan', href: '/dashboard/finance', icon: Wallet },
+  { label: 'Konten website', href: '/dashboard/content', icon: FileText },
 ];
 
+const secondaryNavigation = [
+  { label: 'Pengaturan', href: '/dashboard/settings', icon: Settings2 },
+  { label: 'Bantuan', href: '/dashboard/help', icon: CircleHelp },
+];
+
+function isCurrentPath(pathname: string, href: string): boolean {
+  if (href === '/dashboard') return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function navigationClass(active: boolean): string {
+  return `flex min-h-9 items-center gap-3 rounded-control px-3 py-2 text-sm transition-colors duration-fast ease-travel ${
+    active
+      ? 'bg-brand-50 font-medium text-brand-700'
+      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
+  }`;
+}
+
 export default function DashboardLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const router = useRouter();
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuToggleRef.current?.focus();
+    }
+
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [menuOpen]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-        <div className="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-sm font-bold text-white">
-            Z
+    <MockAdminAccessGate>
+      <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
+        <SkipLink />
+        <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
+          <div className="flex h-[72px] items-center border-b border-white/10 bg-black px-4">
+            <NunAdventureLogo />
           </div>
-          <div>
-            <p className="font-semibold tracking-tight">ZiroCraft</p>
-            <p className="text-xs text-slate-500">Travel operations</p>
-          </div>
-        </div>
-        <div className="px-4 py-6">
-          <p className="px-3 pb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
-            Workspace
-          </p>
-          <nav className="space-y-1" aria-label="Main navigation">
-            {navigation.map(({ label, href, icon: Icon }) => {
-              const active = pathname === href;
+          <div className="px-4 py-6">
+            <p className="px-3 pb-2 text-xs font-medium text-slate-500">Ruang kerja</p>
+            <nav className="space-y-1" aria-label="Navigasi workspace">
+              {navigation.map(({ label, href, icon: Icon }) => {
+                const active = isCurrentPath(pathname, href);
 
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                    active
-                      ? 'bg-blue-50 text-brand-700'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
-                  }`}
-                >
-                  <Icon size={18} strokeWidth={1.8} />
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-        <div className="mt-auto border-t border-slate-100 p-4">
-          <Link
-            href="/dashboard/settings"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
-          >
-            <Settings2 size={18} />
-            Settings
-          </Link>
-          <Link
-            href="/dashboard/help"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
-          >
-            <CircleHelp size={18} />
-            Help center
-          </Link>
-        </div>
-      </aside>
-      <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-8">
-          <div>
-            <p className="text-sm font-semibold">Travel workspace</p>
-            <p className="hidden text-xs text-slate-500 sm:block">Manage your travel business</p>
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={active ? 'page' : undefined}
+                    className={navigationClass(active)}
+                  >
+                    <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-slate-50"
-            >
-              <Bell size={18} />
-            </button>
-            <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-800">
-                AD
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-xs font-semibold">Travel Admin</p>
-                <p className="text-[11px] text-slate-500">Administrator</p>
-              </div>
-              <ChevronDown size={15} className="hidden text-slate-400 sm:block" />
-            </div>
-          </div>
-        </header>
-        <nav
-          className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 lg:hidden"
-          aria-label="Mobile navigation"
-        >
-          {navigation.map(({ label, href, icon: Icon }) => {
-            const active = pathname === href;
-
-            return (
+          <div className="mt-auto border-t border-slate-200 p-4">
+            {secondaryNavigation.map(({ label, href, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}
-                aria-current={active ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium ${
-                  active ? 'bg-blue-50 text-brand-700' : 'text-slate-600 hover:bg-slate-100'
-                }`}
+                aria-current={isCurrentPath(pathname, href) ? 'page' : undefined}
+                className={navigationClass(isCurrentPath(pathname, href))}
               >
-                <Icon size={15} />
+                <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
                 {label}
               </Link>
-            );
-          })}
-        </nav>
-        <main className="mx-auto w-full max-w-[1440px] p-4 sm:p-8">{children}</main>
+            ))}
+          </div>
+        </aside>
+
+        <div className="min-w-0 flex-1">
+          <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur-sm sm:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                className={buttonStyles({
+                  variant: 'secondary',
+                  size: 'icon',
+                  className: 'lg:hidden',
+                })}
+                ref={menuToggleRef}
+                aria-label={menuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
+                aria-expanded={menuOpen}
+                aria-controls="dashboard-mobile-navigation"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? (
+                  <X size={18} aria-hidden="true" />
+                ) : (
+                  <Menu size={18} aria-hidden="true" />
+                )}
+              </button>
+              <div className="hidden min-w-0 lg:block">
+                <p className="truncate text-sm font-semibold">Admin NUN ADVENTURE</p>
+                <p className="hidden text-xs text-slate-500 sm:block">
+                  Sesi lokal · data belum tersambung ke backend
+                </p>
+              </div>
+              <div className="lg:hidden">
+                <NunAdventureLogo />
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label="Notifikasi belum tersedia"
+                title="Notifikasi belum terhubung"
+                disabled
+              >
+                <Bell size={17} aria-hidden="true" />
+              </Button>
+              <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
+                <div className="flex size-9 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-900">
+                  UI
+                </div>
+                <div className="hidden sm:block">
+                  <p className="text-xs font-semibold">Admin pratinjau</p>
+                  <p className="text-[11px] text-slate-500">Sesi lokal</p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Keluar dari pratinjau admin"
+                  title="Keluar"
+                  onClick={() => {
+                    endMockAdminSession();
+                    router.replace('/admin');
+                  }}
+                >
+                  <LogOut size={17} aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+
+            <nav
+              id="dashboard-mobile-navigation"
+              aria-label="Navigasi workspace mobile"
+              aria-hidden={!menuOpen}
+              className={`absolute inset-x-0 top-full max-h-[calc(100vh-4.5rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 py-3 shadow-floating transition-[transform,opacity,visibility] duration-menu ease-travel sm:px-8 lg:hidden ${
+                menuOpen
+                  ? 'visible translate-y-0 opacity-100'
+                  : 'invisible pointer-events-none -translate-y-1 opacity-0'
+              }`}
+            >
+              <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                {[...navigation, ...secondaryNavigation].map(({ label, href, icon: Icon }) => {
+                  const active = isCurrentPath(pathname, href);
+
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      tabIndex={menuOpen ? 0 : -1}
+                      onClick={() => setMenuOpen(false)}
+                      className={navigationClass(active)}
+                    >
+                      <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                      {label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </nav>
+          </header>
+          <main id="main-content" className="mx-auto w-full max-w-[1440px] p-4 sm:p-8">
+            <p className="mb-6 border-l-2 border-accent bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950">
+              Admin mock lokal: sesi hanya disimpan di browser ini dan bukan autentikasi atau
+              kontrol keamanan. Data belum tersambung ke backend.
+            </p>
+            {children}
+          </main>
+        </div>
       </div>
-    </div>
+    </MockAdminAccessGate>
   );
 }

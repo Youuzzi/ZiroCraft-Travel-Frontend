@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ZiroCraft Travel',
-  description: 'Discover destinations and plan your next journey with ZiroCraft Travel.',
+  title: 'NUN ADVENTURE',
+  description: 'Jelajahi destinasi dan rencanakan perjalanan alam bersama NUN ADVENTURE.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

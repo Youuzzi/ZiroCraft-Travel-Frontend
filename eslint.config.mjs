@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts'] },
+  { ignores: ['.next/**', '.agents/**', 'node_modules/**', 'next-env.d.ts'] },
   {
     ...eslint.configs.recommended,
     languageOptions: { globals: { ...globals.node } },
